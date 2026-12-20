@@ -1,0 +1,7 @@
+<!DOCTYPE RCC>
+<RCC>
+  <qresource prefix="/shaders">
+    <file alias="warp.vert.glsl">../shaders/warp.vert.glsl</file>
+    <file alias="warp.frag.glsl">../shaders/warp.frag.glsl</file>
+  </qresource>
+</RCC>

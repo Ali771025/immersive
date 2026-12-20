@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "project_name": "Single USB Camera - Three Virtual Outputs",
+  "surface": {
+    "type": "flat",
+    "notes": "One 1280x720 USB frame split into three 480x720 outputs with 80 overlapping pixels."
+  },
+  "preview_horizontal_overlap": 0.16666666666666666,
+  "channels": [
+    {
+      "id": "P0",
+      "output": {
+        "width": 480,
+        "height": 720,
+        "refresh": 60,
+        "screen_index": -1,
+        "fullscreen": false
+      },
+      "video_input": {
+        "uri_or_path": "/dev/video0"
+      },
+      "mesh": {
+        "format": "pos_uv",
+        "grid": [
+          32,
+          18
+        ],
+        "path": "channels/P0/warp_mesh.bin"
+      },
+      "blend": {
+        "path": "channels/P0/blend_mask.png",
+        "gamma": 1.0,
+        "mode": "simple"
+      }
+    },
+    {
+      "id": "P1",
+      "output": {
+        "width": 480,
+        "height": 720,
+        "refresh": 60,
+        "screen_index": -1,
+        "fullscreen": false
+      },
+      "video_input": {
+        "uri_or_path": "/dev/video0"
+      },
+      "mesh": {
+        "format": "pos_uv",
+        "grid": [
+          32,
+          18
+        ],
+        "path": "channels/P1/warp_mesh.bin"
+      },
+      "blend": {
+        "path": "channels/P1/blend_mask.png",
+        "gamma": 1.0,
+        "mode": "simple"
+      }
+    },
+    {
+      "id": "P2",
+      "output": {
+        "width": 480,
+        "height": 720,
+        "refresh": 60,
+        "screen_index": -1,
+        "fullscreen": false
+      },
+      "video_input": {
+        "uri_or_path": "/dev/video0"
+      },
+      "mesh": {
+        "format": "pos_uv",
+        "grid": [
+          32,
+          18
+        ],
+        "path": "channels/P2/warp_mesh.bin"
+      },
+      "blend": {
+        "path": "channels/P2/blend_mask.png",
+        "gamma": 1.0,
+        "mode": "simple"
+      }
+    }
+  ]
+}

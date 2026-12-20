@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "project_name": "multi_output_demo",
+  "created_utc": "2025-12-18T00:00:00Z",
+  "modified_utc": "2025-12-18T00:00:00Z",
+  "surface": {
+    "type": "flat",
+    "notes": "",
+    "params": {
+      "width_m": 3.0,
+      "height_m": 1.8,
+      "radius_m": 2.5,
+      "arc_deg": 160.0,
+      "curved_axis": "horizontal",
+      "azimuth_deg": 160.0,
+      "elevation_deg": 60.0
+    }
+  },
+  "content_model": {
+    "mapping": "perspective_to_surface",
+    "fov_deg": [
+      160,
+      60
+    ]
+  },
+  "channels": [
+    {
+      "id": "P0",
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "refresh": 60,
+        "screen_index": 0,
+        "fullscreen": true
+      },
+      "mesh": {
+        "format": "pos_uv",
+        "grid": [
+          32,
+          18
+        ],
+        "path": "channels/P0/warp_mesh.bin"
+      },
+      "blend": {
+        "path": "channels/P0/blend_mask.png",
+        "gamma": 1.0
+      },
+      "black_level": {
+        "mask_path": "",
+        "lift": 0.0
+      }
+    },
+    {
+      "id": "P1",
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "refresh": 60,
+        "screen_index": 1,
+        "fullscreen": true
+      },
+      "mesh": {
+        "format": "pos_uv",
+        "grid": [
+          32,
+          18
+        ],
+        "path": "channels/P1/warp_mesh.bin"
+      },
+      "blend": {
+        "path": "channels/P1/blend_mask.png",
+        "gamma": 1.0
+      },
+      "black_level": {
+        "mask_path": "",
+        "lift": 0.0
+      }
+    },
+    {
+      "id": "P2",
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "refresh": 60,
+        "screen_index": 2,
+        "fullscreen": true
+      },
+      "mesh": {
+        "format": "pos_uv",
+        "grid": [
+          32,
+          18
+        ],
+        "path": "channels/P2/warp_mesh.bin"
+      },
+      "blend": {
+        "path": "channels/P2/blend_mask.png",
+        "gamma": 1.0
+      },
+      "black_level": {
+        "mask_path": "",
+        "lift": 0.0
+      }
+    },
+    {
+      "id": "P3",
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "refresh": 60,
+        "screen_index": 3,
+        "fullscreen": true
+      },
+      "mesh": {
+        "format": "pos_uv",
+        "grid": [
+          32,
+          18
+        ],
+        "path": "channels/P3/warp_mesh.bin"
+      },
+      "blend": {
+        "path": "channels/P3/blend_mask.png",
+        "gamma": 1.0
+      },
+      "black_level": {
+        "mask_path": "",
+        "lift": 0.0
+      }
+    }
+  ]
+}

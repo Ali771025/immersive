@@ -1,0 +1,143 @@
+{
+  "schema_version": 2,
+  "project_name": "three_usb_warp_blend",
+  "created_utc": "2026-02-19T00:00:00Z",
+  "modified_utc": "2026-02-19T00:00:00Z",
+  "preview_horizontal_overlap": 0.15,
+  "surface": {
+    "type": "flat",
+    "notes": "3-projector flat screen with starter blend masks for 15% horizontal overlap",
+    "params": {
+      "width_m": 6.0,
+      "height_m": 2.2,
+      "radius_m": 2.5,
+      "arc_deg": 160.0,
+      "curved_axis": "horizontal",
+      "azimuth_deg": 160.0,
+      "elevation_deg": 60.0
+    }
+  },
+  "content_model": {
+    "mapping": "perspective_to_surface",
+    "fov_deg": [160.0, 60.0]
+  },
+  "channels": [
+    {
+      "id": "P0",
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "refresh": 60,
+        "screen_index": 0,
+        "fullscreen": true
+      },
+      "video_input": {
+        "uri_or_path": "/dev/video0"
+      },
+      "mesh": {
+        "format": "pos_uv",
+        "grid": [32, 18],
+        "path": "channels/P0/warp_mesh.bin"
+      },
+      "blend": {
+        "path": "channels/P0/blend_mask.png",
+        "gamma": 1.0,
+        "mode": "multiband",
+        "mb_low_lod": 1.5,
+        "mb_high_sharpness": 2.0,
+        "poisson_mix": 0.0,
+        "content_adaptive": {
+          "enabled": false,
+          "mode": "contrast",
+          "map_path": "",
+          "strength": 1.0
+        }
+      },
+      "black_level": {
+        "mask_path": "",
+        "lift": 0.0,
+        "map_path": "",
+        "gamma": 1.0,
+        "rolloff": 0.0
+      }
+    },
+    {
+      "id": "P1",
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "refresh": 60,
+        "screen_index": 1,
+        "fullscreen": true
+      },
+      "video_input": {
+        "uri_or_path": "/dev/video1"
+      },
+      "mesh": {
+        "format": "pos_uv",
+        "grid": [32, 18],
+        "path": "channels/P1/warp_mesh.bin"
+      },
+      "blend": {
+        "path": "channels/P1/blend_mask.png",
+        "gamma": 1.0,
+        "mode": "multiband",
+        "mb_low_lod": 1.5,
+        "mb_high_sharpness": 2.0,
+        "poisson_mix": 0.0,
+        "content_adaptive": {
+          "enabled": false,
+          "mode": "contrast",
+          "map_path": "",
+          "strength": 1.0
+        }
+      },
+      "black_level": {
+        "mask_path": "",
+        "lift": 0.0,
+        "map_path": "",
+        "gamma": 1.0,
+        "rolloff": 0.0
+      }
+    },
+    {
+      "id": "P2",
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "refresh": 60,
+        "screen_index": 2,
+        "fullscreen": true
+      },
+      "video_input": {
+        "uri_or_path": "/dev/video2"
+      },
+      "mesh": {
+        "format": "pos_uv",
+        "grid": [32, 18],
+        "path": "channels/P2/warp_mesh.bin"
+      },
+      "blend": {
+        "path": "channels/P2/blend_mask.png",
+        "gamma": 1.0,
+        "mode": "multiband",
+        "mb_low_lod": 1.5,
+        "mb_high_sharpness": 2.0,
+        "poisson_mix": 0.0,
+        "content_adaptive": {
+          "enabled": false,
+          "mode": "contrast",
+          "map_path": "",
+          "strength": 1.0
+        }
+      },
+      "black_level": {
+        "mask_path": "",
+        "lift": 0.0,
+        "map_path": "",
+        "gamma": 1.0,
+        "rolloff": 0.0
+      }
+    }
+  ]
+}

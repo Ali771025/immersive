@@ -1,0 +1,204 @@
+QMainWindow {
+  background-color: #edf1f6;
+}
+QMainWindow::separator {
+  background-color: #dce4ee;
+  width: 5px;
+  height: 5px;
+}
+QMenuBar, QToolBar {
+  background-color: #17283b;
+  color: #eef4fc;
+  border: none;
+}
+QMenuBar::item {
+  background: transparent;
+  color: #eef4fc;
+  padding: 6px 12px;
+}
+QMenuBar::item:selected, QMenuBar::item:pressed {
+  background-color: #315275;
+}
+QMenu, QComboBox QAbstractItemView {
+  background-color: #ffffff;
+  color: #17283b;
+  border: 1px solid #c9d5e3;
+  selection-background-color: #dceaff;
+  selection-color: #173c66;
+}
+QMenu::item {
+  padding: 6px 20px;
+}
+QMenu::item:selected {
+  background-color: #dceaff;
+}
+QToolBar {
+  spacing: 8px;
+  padding: 5px 10px;
+}
+QToolBar QLabel {
+  color: #e6effc;
+  font-weight: 600;
+}
+QToolBar QToolButton {
+  color: #eef4fc;
+  background-color: #253d56;
+  border: 1px solid #3d5874;
+  border-radius: 5px;
+  padding: 5px 9px;
+}
+QToolBar QToolButton:hover, QToolBar QToolButton:focus {
+  background-color: #315275;
+}
+QToolBar QToolButton:disabled {
+  color: #9babbe;
+  background-color: transparent;
+}
+QStatusBar {
+  background-color: #e0e8f2;
+  color: #314760;
+}
+QTabWidget::pane {
+  border: 1px solid #ccd8e5;
+  background-color: #f5f8fc;
+}
+QTabBar::tab {
+  background-color: #e2eaf4;
+  color: #314760;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 7px 11px 6px;
+}
+QTabBar::tab:selected {
+  background-color: #ffffff;
+  color: #174e90;
+  border-bottom-color: #1b59a6;
+  font-weight: 600;
+}
+QTabBar::tab:!selected:hover, QTabBar::tab:focus {
+  background-color: #d5e5fa;
+}
+QDockWidget {
+  background-color: #f5f8fc;
+  border: 1px solid #ccd8e5;
+}
+QDockWidget::title {
+  background-color: #e2eaf4;
+  padding: 5px 9px;
+  color: #243f5c;
+  font-weight: 600;
+}
+QGroupBox {
+  background-color: #ffffff;
+  border: 1px solid #d5e0ec;
+  border-radius: 6px;
+  margin-top: 12px;
+}
+QGroupBox::title {
+  subcontrol-origin: margin;
+  subcontrol-position: top left;
+  padding: 0 5px;
+  color: #294c70;
+  font-weight: 600;
+}
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QTextEdit, QPlainTextEdit {
+  background-color: #ffffff;
+  color: #17283b;
+  border: 1px solid #bccdde;
+  border-radius: 5px;
+  padding: 3px 6px;
+  selection-background-color: #1b59a6;
+  selection-color: #ffffff;
+}
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus,
+QTextEdit:focus, QPlainTextEdit:focus {
+  border-color: #1b59a6;
+}
+QLineEdit:disabled, QComboBox:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled {
+  background-color: #edf2f7;
+  color: #63758a;
+}
+QCheckBox, QRadioButton {
+  spacing: 6px;
+}
+QCheckBox:focus, QRadioButton:focus {
+  color: #174e90;
+}
+QPushButton, QToolButton {
+  background-color: #ffffff;
+  color: #213951;
+  border: 1px solid #b9c9db;
+  border-radius: 5px;
+  padding: 5px 9px;
+}
+QPushButton:hover, QToolButton:hover, QPushButton:focus, QToolButton:focus {
+  background-color: #e4efff;
+  border-color: #5684b9;
+}
+QPushButton:pressed, QToolButton:pressed {
+  background-color: #d3e4fa;
+}
+QPushButton[primary="true"], QPushButton:default {
+  background-color: #1b59a6;
+  border-color: #1b59a6;
+  color: #ffffff;
+  font-weight: 600;
+}
+QPushButton[primary="true"]:hover, QPushButton:default:hover,
+QPushButton[primary="true"]:focus, QPushButton:default:focus {
+  background-color: #17477f;
+  border-color: #89b6ef;
+}
+QPushButton:disabled, QToolButton:disabled, QPushButton[primary="true"]:disabled {
+  background-color: #edf2f7;
+  border-color: #d5e0ec;
+  color: #687a8e;
+}
+QTableView, QListView, QTreeView {
+  background-color: #ffffff;
+  border: 1px solid #ccd8e5;
+  gridline-color: #e2eaf4;
+  alternate-background-color: #f4f7fb;
+}
+QHeaderView::section {
+  background-color: #e2eaf4;
+  color: #294862;
+  padding: 5px 7px;
+  border: none;
+  border-bottom: 1px solid #ccd8e5;
+  font-weight: 600;
+}
+QScrollArea[workspacePanel="true"] {
+  border: none;
+  background-color: #f5f8fc;
+}
+QWidget#PreviewToolbar {
+  background-color: #17283b;
+  border-radius: 6px;
+}
+QWidget#PreviewToolbar QLabel {
+  color: #eef4fc;
+  font-weight: 600;
+}
+QLabel#VideoStatus {
+  padding: 3px 8px;
+  border-radius: 5px;
+  color: #40536b;
+  background-color: #e2eaf4;
+}
+QLabel#VideoStatus[status="running"] {
+  color: #135c47;
+  background-color: #dff3ea;
+}
+QLabel#VideoStatus[status="error"] {
+  color: #932e24;
+  background-color: #f9e4e0;
+}
+QLabel#VideoStatus[status="test_pattern"] {
+  color: #704b00;
+  background-color: #faedce;
+}
+QLabel#FpsLabel, QLabel#ProjectPath {
+  color: #314760;
+  font-weight: 600;
+}

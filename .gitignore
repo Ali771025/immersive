@@ -1,0 +1,10 @@
+/build/
+/build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+_deps/
+*_autogen/
+*.o
+*.log
+__pycache__/
