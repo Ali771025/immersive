@@ -15,6 +15,8 @@
 #include <QMenuBar>
 #include <QToolBar>
 #include <QComboBox>
+#include <QSignalBlocker>
+#include "../../common/WorkspaceStyle.hpp"
 #include <QLabel>
 #include <QFileDialog>
 #include <QMessageBox>
@@ -138,116 +140,6 @@ MainWindow::MainWindow() {
   pal.setColor(QPalette::HighlightedText, QColor(255, 255, 255));
   setPalette(pal);
 
-  static const char* kMainStyle = R"(
-QMainWindow {
-  background: #f5f7fb;
-}
-QMenuBar {
-  background: #eef1f7;
-  padding: 4px;
-}
-QMenuBar::item {
-  padding: 6px 10px;
-  margin: 2px 3px;
-  border-radius: 6px;
-}
-QMenuBar::item:selected {
-  background: #dbe3f2;
-}
-QMenu {
-  background: #ffffff;
-  border: 1px solid #d3d9e6;
-  padding: 4px;
-}
-QMenu::item {
-  padding: 6px 14px;
-  border-radius: 6px;
-}
-QMenu::item:selected {
-  background: #e2e9f6;
-}
-QToolBar {
-  background: #eef1f7;
-  border-bottom: 1px solid #d3d9e6;
-  spacing: 6px;
-}
-QToolBar QLabel {
-  color: #3d4455;
-  font-weight: 600;
-}
-QTabWidget::pane {
-  border: 1px solid #d3d9e6;
-  border-radius: 8px;
-  top: -1px;
-  background: #ffffff;
-}
-QTabBar::tab {
-  background: #e7ecf6;
-  color: #3b4355;
-  padding: 8px 14px;
-  margin-right: 4px;
-  border-top-left-radius: 8px;
-  border-top-right-radius: 8px;
-}
-QTabBar::tab:selected {
-  background: #ffffff;
-  color: #1f2a44;
-  border: 1px solid #d3d9e6;
-  border-bottom: none;
-}
-QTabBar::tab:hover {
-  background: #dde4f2;
-}
-QPushButton, QToolButton {
-  background: #2f5aa6;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  padding: 6px 12px;
-}
-QPushButton:hover, QToolButton:hover {
-  background: #3a6cc2;
-}
-QPushButton:disabled, QToolButton:disabled {
-  background: #b8c2d8;
-  color: #f5f7fb;
-}
-QComboBox, QLineEdit, QSpinBox, QDoubleSpinBox, QTextEdit, QPlainTextEdit {
-  background: #ffffff;
-  border: 1px solid #c9d1e4;
-  border-radius: 6px;
-  padding: 4px 8px;
-  color: #1f2a44;
-  font-size: 12px;
-  min-height: 24px;
-}
-QComboBox::drop-down {
-  border-left: 1px solid #c9d1e4;
-}
-QGroupBox {
-  border: 2px solid #5a6478;
-  border-radius: 8px;
-  margin-top: 10px;
-  font-size: 12px;
-}
-QGroupBox::title {
-  subcontrol-origin: margin;
-  subcontrol-position: top left;
-  padding: 0 6px;
-  color: #2a3447;
-  font-weight: 600;
-  font-size: 12px;
-}
-QLabel, QCheckBox {
-  font-size: 12px;
-}
-QStatusBar {
-  background: #eef1f7;
-  color: #3d4455;
-}
-)";
-  setStyleSheet(kMainStyle);
-
   // Channel toolbar (for multi-projector workflows)
   auto* tb = addToolBar("Channel");
   tb->setMovable(false);
@@ -259,6 +151,8 @@ QStatusBar {
   auto* channelLabel = new QLabel("Active channel:");
   channelLabel->setAlignment(Qt::AlignVCenter | Qt::AlignRight);
   m_channelCombo = new QComboBox();
+  m_channelCombo->setObjectName("ActiveChannel");
+  channelLabel->setBuddy(m_channelCombo);
   m_channelCombo->setMinimumWidth(160);
   channelGrid->addWidget(channelLabel, 0, 0);
   channelGrid->addWidget(m_channelCombo, 0, 1);
@@ -299,7 +193,7 @@ if (!screens.isEmpty()) m_screenCombo->setCurrentIndex(0);
   m_aiAssist = new AiAssistWidget(this);
   m_previewController = new MeshPreviewController(this);
 
-  m_tabs->addTab(m_projectEditor, "Project");
+  m_tabs->addTab(cir::ui::scrollWorkspacePanel(m_projectEditor), "Project");
 
   auto* meshEditorTab = new QWidget(this);
   auto* meshLayout = new QVBoxLayout(meshEditorTab);
@@ -312,13 +206,13 @@ if (!screens.isEmpty()) m_screenCombo->setCurrentIndex(0);
   meshSplit->setStretchFactor(0, 1);
   meshSplit->setStretchFactor(1, 1);
   meshLayout->addWidget(meshSplit);
-  m_tabs->addTab(meshEditorTab, "Mesh Editor");
-  m_tabs->addTab(m_blendTool, "Blend Mask (Legacy)");
-  m_tabs->addTab(m_blendMulti, "Multi-Projector Blend (Pro)");
-  m_tabs->addTab(m_autoAssist, "Auto Assist");
-  m_tabs->addTab(m_realtimeCalib, "Realtime Calib");
-  m_tabs->addTab(m_structuredLight, "Structured Light");
-  m_tabs->addTab(m_aiAssist, "AI Assist");
+  m_tabs->addTab(cir::ui::scrollWorkspacePanel(meshEditorTab), "Mesh Editor");
+  m_tabs->addTab(cir::ui::scrollWorkspacePanel(m_blendTool), "Blend Mask (Legacy)");
+  m_tabs->addTab(cir::ui::scrollWorkspacePanel(m_blendMulti), "Multi-Projector Blend (Pro)");
+  m_tabs->addTab(cir::ui::scrollWorkspacePanel(m_autoAssist), "Auto Assist");
+  m_tabs->addTab(cir::ui::scrollWorkspacePanel(m_realtimeCalib), "Realtime Calib");
+  m_tabs->addTab(cir::ui::scrollWorkspacePanel(m_structuredLight), "Structured Light");
+  m_tabs->addTab(cir::ui::scrollWorkspacePanel(m_aiAssist), "AI Assist");
 
   createMenus();
   statusBar()->showMessage("Ready");
@@ -451,6 +345,7 @@ connect(m_screenCombo,
     }
 
     m_activeChannelIdx = idx;
+    m_projectEditor->setActiveChannel(m_project, idx);
 
     // Load selected mesh into editor
     if (m_activeChannelIdx >= 0 && m_activeChannelIdx < (int)m_meshes.size()) {
@@ -464,6 +359,7 @@ connect(m_screenCombo,
       m_blendTool->setSuggestedOutputSize(ch.output.width, ch.output.height);
       m_blendTool->setBlendGamma(ch.blend.gamma);
       m_meshEditor->setSurfaceInfo(m_project.surface, ch.output.width, ch.output.height);
+      const QSignalBlocker screenSignals(m_screenCombo);
       m_screenCombo->setCurrentIndex(ch.output.screen_index);
       if (m_meshEditor3D) m_meshEditor3D->setSurface(m_project.surface);
     }
@@ -698,7 +594,6 @@ void MainWindow::syncProjectFromWidgets() {
 }
 
 void MainWindow::syncWidgetsFromProject() {
-  m_projectEditor->setProject(m_project);
   if (m_blendMulti) m_blendMulti->setProject(m_project);
   if (m_autoAssist) m_autoAssist->setProject(m_project);
   if (m_realtimeCalib) m_realtimeCalib->setProject(m_project, m_meshes);
@@ -716,10 +611,13 @@ void MainWindow::syncWidgetsFromProject() {
   if (m_activeChannelIdx < 0) m_activeChannelIdx = 0;
   m_channelCombo->setCurrentIndex(m_activeChannelIdx);
   m_channelCombo->blockSignals(false);
+  m_projectEditor->setActiveChannel(m_project, m_activeChannelIdx);
 
   // Legacy blend tool
   if (!m_project.channels.empty()) {
-    auto& ch = m_project.channels[m_activeChannelIdx];
+    const auto& ch = m_project.channels[m_activeChannelIdx];
+    const QSignalBlocker screenSignals(m_screenCombo);
+    m_screenCombo->setCurrentIndex(ch.output.screen_index);
     m_blendTool->setSuggestedOutputSize(ch.output.width, ch.output.height);
     m_blendTool->setBlendGamma(ch.blend.gamma);
   }

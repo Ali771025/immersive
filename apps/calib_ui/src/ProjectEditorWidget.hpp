@@ -15,6 +15,7 @@ class ProjectEditorWidget : public QWidget {
 public:
   explicit ProjectEditorWidget(QWidget* parent = nullptr);
 
+  void setActiveChannel(const cir::Project& p, int index);
   void setProject(const cir::Project& p);
   cir::Project project() const;
 
@@ -29,6 +30,7 @@ private:
   void rebuildSurfaceForm();
 
   cir::Project m_project;
+  int m_activeChannel = 0;
   int m_settingProjectDepth = 0;
 
   QLineEdit* m_name = nullptr;

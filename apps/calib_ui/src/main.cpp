@@ -1,11 +1,12 @@
 #include <QApplication>
 #include "MainWindow.hpp"
+#include "../../common/WorkspaceStyle.hpp"
 
 int main(int argc, char** argv) {
   QApplication app(argc, argv);
-  QApplication::setStyle("Fusion");
+  cir::ui::applyWorkspaceStyle(app);
   calib_ui::MainWindow w;
-  w.resize(1250, 780);
+  cir::ui::sizeWorkspace(w, {1280, 820});
   w.show();
   return app.exec();
 }

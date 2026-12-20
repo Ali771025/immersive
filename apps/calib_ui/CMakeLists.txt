@@ -6,6 +6,7 @@ find_package(Qt5 REQUIRED COMPONENTS Widgets Gui)
 find_package(OpenCV QUIET)
 
 set(SOURCES
+  ../common/workspace.qrc
   src/main.cpp
   src/MainWindow.hpp
   src/MainWindow.cpp
@@ -46,6 +47,7 @@ set(SOURCES
 )
 
 add_executable(${APP_NAME} ${SOURCES})
+set_target_properties(${APP_NAME} PROPERTIES AUTORCC ON)
 
 target_link_libraries(${APP_NAME} PRIVATE
   Qt5::Widgets

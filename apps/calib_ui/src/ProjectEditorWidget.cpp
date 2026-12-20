@@ -1,4 +1,5 @@
 #include "ProjectEditorWidget.hpp"
+#include <algorithm>
 
 #include <QGridLayout>
 #include <QVBoxLayout>
@@ -52,10 +53,10 @@ ProjectEditorWidget::ProjectEditorWidget(QWidget* parent) : QWidget(parent) {
   auto* root = new QGridLayout(this);
   root->setHorizontalSpacing(kGroupGap);
   root->setVerticalSpacing(kGroupGap);
-  root->setContentsMargins(0, 0, 0, 0);
+  root->setContentsMargins(16, 12, 16, 12);
   root->setAlignment(Qt::AlignTop | Qt::AlignLeft);
-  root->setColumnStretch(0, 0);
-  root->setColumnStretch(1, 0);
+  root->setColumnStretch(0, 1);
+  root->setColumnStretch(1, 1);
 
   auto* leftColumn = new QWidget(this);
   auto* leftLayout = new QVBoxLayout(leftColumn);
@@ -113,7 +114,7 @@ ProjectEditorWidget::ProjectEditorWidget(QWidget* parent) : QWidget(parent) {
   gridSurface->addWidget(m_surfaceParamsContainer, surfaceRow, 0, 1, 2);
   addLeft(gbSurface);
 
-  auto* gbChannel = new QGroupBox("Channel P0 (Phase 1-5) + Blend Tuning (all channels)", this);
+  auto* gbChannel = new QGroupBox("Output and Mesh (Active Channel)", this);
   auto* gridCh = new QGridLayout(gbChannel);
   configureGrid(gridCh);
   int chRow = 0;
@@ -121,6 +122,8 @@ ProjectEditorWidget::ProjectEditorWidget(QWidget* parent) : QWidget(parent) {
   m_outH = makeInt(240, 8192, 16);
   m_gridW = makeInt(2, 512, 1);
   m_gridH = makeInt(2, 512, 1);
+  m_outW->setObjectName("OutputWidth");
+  m_outW->setAccessibleName("Output width");
   gridCh->addWidget(makeFormLabel("Output Width", gbChannel), chRow, 0);
   gridCh->addWidget(m_outW, chRow, 1);
   ++chRow;
@@ -133,6 +136,12 @@ ProjectEditorWidget::ProjectEditorWidget(QWidget* parent) : QWidget(parent) {
   gridCh->addWidget(makeFormLabel("Mesh Grid H", gbChannel), chRow, 0);
   gridCh->addWidget(m_gridH, chRow, 1);
   ++chRow;
+
+  addRight(gbChannel);
+  gbChannel = new QGroupBox("Edge Blend (Shared Tuning)", this);
+  gridCh = new QGridLayout(gbChannel);
+  configureGrid(gridCh);
+  chRow = 0;
 
   m_blendPath = new QLineEdit(this);
   m_blendGamma = makeDouble(0.1, 5.0, 0.1, 2);
@@ -163,6 +172,12 @@ ProjectEditorWidget::ProjectEditorWidget(QWidget* parent) : QWidget(parent) {
   gridCh->addWidget(m_poissonMix, chRow, 1);
   ++chRow;
 
+  addRight(gbChannel);
+  gbChannel = new QGroupBox("Content-Adaptive Blend", this);
+  gridCh = new QGridLayout(gbChannel);
+  configureGrid(gridCh);
+  chRow = 0;
+
   m_contentAdaptiveEnabled = new QCheckBox("Enable content-adaptive weights", this);
   m_contentAdaptiveMode = new QComboBox(this);
   m_contentAdaptiveMode->addItems({"contrast", "edges", "confidence"});
@@ -181,6 +196,12 @@ ProjectEditorWidget::ProjectEditorWidget(QWidget* parent) : QWidget(parent) {
   gridCh->addWidget(makeFormLabel("CA Strength", gbChannel), chRow, 0);
   gridCh->addWidget(m_contentAdaptiveStrength, chRow, 1);
   ++chRow;
+
+  addRight(gbChannel);
+  gbChannel = new QGroupBox("Color and Black Level", this);
+  gridCh = new QGridLayout(gbChannel);
+  configureGrid(gridCh);
+  chRow = 0;
 
   m_lut3dPath = new QLineEdit(this);
   m_lut3dSize = makeInt(2, 256, 1);
@@ -319,6 +340,11 @@ void ProjectEditorWidget::rebuildSurfaceForm() {
   setProject(m_project);
 }
 
+void ProjectEditorWidget::setActiveChannel(const cir::Project& p, int index) {
+  m_activeChannel = index;
+  setProject(p);
+}
+
 void ProjectEditorWidget::setProject(const cir::Project& p) {
   struct ProjectUpdateGuard {
     int& depth;
@@ -328,6 +354,7 @@ void ProjectEditorWidget::setProject(const cir::Project& p) {
 
   ProjectUpdateGuard guard(m_settingProjectDepth);
   m_project = p;
+  m_activeChannel = std::clamp(m_activeChannel, 0, std::max(0, static_cast<int>(p.channels.size()) - 1));
 
   m_name->setText(QString::fromStdString(m_project.project_name));
   m_fovX->setValue(m_project.content.fov_x_deg);
@@ -364,7 +391,7 @@ void ProjectEditorWidget::setProject(const cir::Project& p) {
   }
 
   if (!m_project.channels.empty()) {
-    const auto& ch = m_project.channels[0];
+    const auto& ch = m_project.channels[m_activeChannel];
     m_outW->setValue(ch.output.width);
     m_outH->setValue(ch.output.height);
     m_gridW->setValue(ch.mesh.grid_w);
@@ -387,21 +414,18 @@ void ProjectEditorWidget::setProject(const cir::Project& p) {
       m_contentAdaptiveMode->setEditText(caMode);
     }
     const QString chId = QString::fromStdString(ch.id.empty() ? "P0" : ch.id);
-    QString caPath = QString::fromStdString(ch.blend.adaptive.map_path);
-    if (caPath.isEmpty()) caPath = QString("channels/%1/content_adaptive.png").arg(chId);
-    m_contentAdaptiveMapPath->setText(caPath);
+    m_contentAdaptiveMapPath->setPlaceholderText(QString("channels/%1/content_adaptive.png").arg(chId));
+    m_contentAdaptiveMapPath->setText(QString::fromStdString(ch.blend.adaptive.map_path));
     m_contentAdaptiveStrength->setValue(ch.blend.adaptive.strength);
 
-    QString lut3dPath = QString::fromStdString(ch.color.lut3d_path);
-    if (lut3dPath.isEmpty()) lut3dPath = QString("channels/%1/color_lut.cube").arg(chId);
-    m_lut3dPath->setText(lut3dPath);
+    m_lut3dPath->setPlaceholderText(QString("channels/%1/color_lut.cube").arg(chId));
+    m_lut3dPath->setText(QString::fromStdString(ch.color.lut3d_path));
     m_lut3dSize->setValue(ch.color.lut3d_size);
 
     m_blackMaskPath->setText(QString::fromStdString(ch.black.mask_path));
     m_blackLift->setValue(ch.black.lift);
-    QString blackMap = QString::fromStdString(ch.black.map_path);
-    if (blackMap.isEmpty()) blackMap = QString("channels/%1/black_level_map.png").arg(chId);
-    m_blackMapPath->setText(blackMap);
+    m_blackMapPath->setPlaceholderText(QString("channels/%1/black_level_map.png").arg(chId));
+    m_blackMapPath->setText(QString::fromStdString(ch.black.map_path));
     m_blackGamma->setValue(ch.black.gamma);
     m_blackRolloff->setValue(ch.black.rolloff);
   }
@@ -453,41 +477,38 @@ cir::Project ProjectEditorWidget::project() const {
     p.channels = { ch };
   }
 
-  auto& ch0 = p.channels[0];
-  ch0.id = "P0";
-  ch0.output.width = m_outW->value();
-  ch0.output.height = m_outH->value();
-  ch0.mesh.grid_w = m_gridW->value();
-  ch0.mesh.grid_h = m_gridH->value();
-  if (ch0.mesh.path.empty()) ch0.mesh.path = "channels/P0/warp_mesh.bin";
+  auto& activeChannel = p.channels[m_activeChannel];
+  const auto channelPath = "channels/" + activeChannel.id + "/";
+  activeChannel.output.width = m_outW->value();
+  activeChannel.output.height = m_outH->value();
+  activeChannel.mesh.grid_w = m_gridW->value();
+  activeChannel.mesh.grid_h = m_gridH->value();
+  if (activeChannel.mesh.path.empty()) activeChannel.mesh.path = channelPath + "warp_mesh.bin";
 
-  ch0.blend.path = m_blendPath->text().toStdString();
-  if (ch0.blend.path.empty()) ch0.blend.path = "channels/P0/blend_mask.png";
+  activeChannel.blend.path = m_blendPath->text().toStdString();
+  if (activeChannel.blend.path.empty()) activeChannel.blend.path = channelPath + "blend_mask.png";
   const float blendGamma = (float)m_blendGamma->value();
   const std::string blendMode = m_blendMode->currentText().toStdString();
   const float mbLowLod = (float)m_mbLowLod->value();
   const float mbHighSharpness = (float)m_mbHighSharpness->value();
   const float poissonMix = (float)m_poissonMix->value();
-  ch0.blend.gamma = blendGamma;
-  ch0.blend.mode = blendMode;
-  ch0.blend.mb_low_lod = mbLowLod;
-  ch0.blend.mb_high_sharpness = mbHighSharpness;
-  ch0.blend.poisson_mix = poissonMix;
-  ch0.blend.adaptive.enabled = m_contentAdaptiveEnabled->isChecked();
-  ch0.blend.adaptive.mode = m_contentAdaptiveMode->currentText().toStdString();
-  ch0.blend.adaptive.map_path = m_contentAdaptiveMapPath->text().toStdString();
-  if (ch0.blend.adaptive.map_path.empty()) ch0.blend.adaptive.map_path = "channels/P0/content_adaptive.png";
-  ch0.blend.adaptive.strength = (float)m_contentAdaptiveStrength->value();
+  activeChannel.blend.gamma = blendGamma;
+  activeChannel.blend.mode = blendMode;
+  activeChannel.blend.mb_low_lod = mbLowLod;
+  activeChannel.blend.mb_high_sharpness = mbHighSharpness;
+  activeChannel.blend.poisson_mix = poissonMix;
+  activeChannel.blend.adaptive.enabled = m_contentAdaptiveEnabled->isChecked();
+  activeChannel.blend.adaptive.mode = m_contentAdaptiveMode->currentText().toStdString();
+  activeChannel.blend.adaptive.map_path = m_contentAdaptiveMapPath->text().toStdString();
+  activeChannel.blend.adaptive.strength = (float)m_contentAdaptiveStrength->value();
 
-  ch0.color.lut3d_path = m_lut3dPath->text().toStdString();
-  if (ch0.color.lut3d_path.empty()) ch0.color.lut3d_path = "channels/P0/color_lut.cube";
-  ch0.color.lut3d_size = m_lut3dSize->value();
-  ch0.black.mask_path = m_blackMaskPath->text().toStdString();
-  ch0.black.lift = (float)m_blackLift->value();
-  ch0.black.map_path = m_blackMapPath->text().toStdString();
-  if (ch0.black.map_path.empty()) ch0.black.map_path = "channels/P0/black_level_map.png";
-  ch0.black.gamma = (float)m_blackGamma->value();
-  ch0.black.rolloff = (float)m_blackRolloff->value();
+  activeChannel.color.lut3d_path = m_lut3dPath->text().toStdString();
+  activeChannel.color.lut3d_size = m_lut3dSize->value();
+  activeChannel.black.mask_path = m_blackMaskPath->text().toStdString();
+  activeChannel.black.lift = (float)m_blackLift->value();
+  activeChannel.black.map_path = m_blackMapPath->text().toStdString();
+  activeChannel.black.gamma = (float)m_blackGamma->value();
+  activeChannel.black.rolloff = (float)m_blackRolloff->value();
 
   // Apply blend tuning defaults to all channels for consistent multi-projector setup.
   for (size_t i = 0; i < p.channels.size(); ++i) {
@@ -502,7 +523,9 @@ cir::Project ProjectEditorWidget::project() const {
   return p;
 }
 
-void ProjectEditorWidget::onAnyChanged() { emit projectChanged(); }
+void ProjectEditorWidget::onAnyChanged() {
+  if (m_settingProjectDepth == 0) emit projectChanged();
+}
 
 void ProjectEditorWidget::onSurfaceTypeChanged(int) {
   const bool isSettingProject = (m_settingProjectDepth > 0);
